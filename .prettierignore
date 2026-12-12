@@ -1,0 +1,16 @@
+lib/
+node_modules/
+generated/
+package-lock.json
+tmp/
+emulators/
+
+# PowerShell: prettier-plugin-powershell corrompe el código (regex, strings y bloques).
+# El formateo seguro de PS se hace con PSScriptAnalyzer (Invoke-Formatter).
+**/*.ps1
+**/*.psm1
+**/*.md
+
+# I3 (auditoría CI/CD 2026-12-12): entradas de los tests de react-angular-transformer;
+# formatearlas cambiaría lo que el transformador recibe en los tests.
+react-angular-transformer/tests/fixtures/

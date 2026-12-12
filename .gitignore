@@ -1,0 +1,144 @@
+# =============================================================================
+# .gitignore — ng21fireblogv2
+# Refactorizado para privacidad (2026-08-24)
+# =============================================================================
+
+# ---------- ENTORNOS Y SECRETOS (NO commitear jamás) ----------
+.env
+.env.*
+*.secret*
+*.local
+# U1 (auditoría 2026-10-31): claves solo-tools (ADC + clave de gestión de
+# Typesense) — fuera de functions/, firebase-tools NO las inyecta en el deploy.
+tools/tools.env
+oauth2_client_secret.json
+typesenseApiKeys.txt
+serviceAccountKey.json
+# B1 (auditoría CI/CD 2026-12-12): variantes de credenciales de cuenta de servicio
+# (nombre de la guía §8.1 y el que genera la consola de Firebase al descargar la clave).
+service-account*.json
+*-firebase-adminsdk-*.json
+*.pem
+*.key
+*.crt
+*.cache
+
+# ---------- DEPENDENCIAS Y BUILD ----------
+/node_modules
+/dist
+/shared/dist/
+shared/node_modules/
+!functions/
+functions/lib/
+/tmp
+/out-tsc
+/bazel-out
+/coverage
+/temp_pdf
+.angular/
+.sass-cache/
+
+# ---------- FIREBASE / EMULADORES / DATOS ----------
+.data
+.data/*
+# `/data/` (anclado a la raíz) ignora SOLO el `data/` de la raíz (export de
+# emuladores). Los `data/` anidados que sí viajan en el repo —functions/data,
+# functions/src/data y src/assets/data (holidays.service.ts importa
+# @assets/data/intelcia_workcenters.json)— ya no necesitan negaciones `!`.
+/data/
+emulators
+firebase-export-*/
+.unknown
+unknown/
+.integrated
+.npm-cache
+.private
+.analyzing
+zen
+coverage
+.dsh/
+dsh-typesense-mcp/
+
+# ---------- LOGS ----------
+*.log
+logs
+firebase-debug.log
+firebase-debug.*.log
+
+# ---------- BACKUPS Y ARCHIVOS COMPRIMIDOS/BINARIOS ----------
+.backups
+.backups/*
+backups/
+backup-sessions
+backup-sessions/*
+tools/tasks/backup/backup-manifest.json
+*.rar
+*.zip
+*.7z
+*.lnk
+*.exe
+
+# ---------- ARTEFACTOS Y TEMPORALES ----------
+.trash/
+__screenshots__/
+.filetree
+/connect.lock
+testem.log
+/typings
+test-results/
+playwright-report/
+testResults.xml
+# 4.6/G3·H4 (2026-12): respaldos .bak de fix-md-encodings.ts (artefactos no versionados).
+*.bak
+# 4.10/G5·H3 (2026-12): reportes regenerables de find-unused-*.cjs (artefactos, no fuente).
+unused-frontend-report.json
+unused-backend-report.json
+*.tmp
+temp
+tmp
+
+# ---------- IDE Y EDITORES ----------
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.history/*
+
+# ---------- VISUAL STUDIO CODE ----------
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ---------- SISTEMA ----------
+.DS_Store
+Thumbs.db
+# NUL: nombre reservado de dispositivo en Windows (dispositivo nulo). Git lo
+# muestra como entrada fantasma `?? NUL`; no existe fichero real que conservar.
+NUL
+
+# ---------- OTROS ----------
+/documentation
+/implementations
+**/Backups/
+**/VSCodeBackups/
+**/profiles/
+*/public/*
+.private
+.private/*
+*/exclude.json
+*.lnk
+**.npm-cache/*
+.npm-cache/
+# DR privado (contiene valores de claves en claro; documento local no versionado):
+# ruta real en docs/audits/ — desvinculado de git con `git rm --cached`.
+docs/*
+endpoints-environment-variables-secrets-and-params-technical-documentation.md
+endpoints-environment-variables-secrets-and-params-technical-documentation.findings.md
+acciones-manuales-consolas.md
+filetree.txt
+.firebase

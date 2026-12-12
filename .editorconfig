@@ -1,0 +1,31 @@
+# .editorconfig | version: 1.2.0 | AI: Claude/Sonnet/5 | Date: 2026-09-24T06:42:08+02:00
+# Editor configuration, see https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.json]
+indent_size = 4
+
+[*.ts]
+quote_type = double
+ij_typescript_use_double_quotes = true
+
+[*.{ps1,psm1,psd1,cmd,bat}]
+indent_size = 4
+end_of_line = crlf
+
+[*.md]
+max_line_length = off
+trim_trailing_whitespace = false
+
+# Changelog
+# 1.2.0 (2026-12-12) - I3: CRLF también para psm1/psd1/cmd/bat (alineado con .gitattributes).
+# 1.1.0 (2026-12-12) - added explicit [*.json] indent_size = 4.
+# 1.0.0 (2026-09-24) - indent_size changed from 2 to 4.
